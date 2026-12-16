@@ -31,7 +31,7 @@
     "**/*.ts",
     "**/*.tsx"
   ],
-  "exclude": [
+  "exclude": [".pages-build", 
     "node_modules"
   ]
 }

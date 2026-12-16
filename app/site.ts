@@ -1,3 +1,4 @@
+import { basePath } from "./products";
 import "server-only";
 import type { Metadata } from "next";
 
@@ -5,7 +6,13 @@ const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 export const site = new URL(
   process.env.SITE_URL || (host ? "https://" + host : "http://127.0.0.1:3211"),
 );
-export const absolute = (path: string) => new URL(path, site).href;
+export const absolute = (path: string) =>
+  new URL(
+    basePath +
+      path +
+      (basePath && path !== "/" && !path.includes(".") ? "/" : ""),
+    site,
+  ).href;
 export function publicPage(
   title: string,
   description: string,

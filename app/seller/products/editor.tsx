@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import Image from "../../image";
 import { useRef, useState } from "react";
 import { Plus, X } from "lucide-react";
 import type { Listing } from "../model";

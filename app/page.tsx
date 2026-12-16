@@ -13,6 +13,7 @@ export default async function Page({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  if (process.env.NEXT_PUBLIC_PAGES_PATH) return <Home />;
   const { page, id, name, ...filters } = await searchParams;
   if (page === "shop") {
     const query = new URLSearchParams();

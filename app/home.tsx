@@ -1,7 +1,7 @@
 "use client";
 import { useState, useSyncExternalStore, useContext } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "./image";
 import { ArrowRight, ArrowLeft, ArrowUpRight } from "lucide-react";
 import { LazyMotion, domAnimation, m } from "motion/react";
 import { Grid, catalog, categoryLink, editLink } from "./storefront";

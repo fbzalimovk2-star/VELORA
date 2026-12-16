@@ -1,7 +1,7 @@
 "use client";
 import { useContext } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "../../../image";
 import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, ShoppingBag, Check } from "lucide-react";
 import { Context } from "../../../customer-store";
@@ -9,8 +9,9 @@ import { orderTotal, stageIndex, stages } from "../../../customer-data";
 import { detail } from "../../../products";
 import { money } from "../../../storefront";
 
-export default function OrderDetails() {
-  const { id } = useParams<{ id: string }>();
+export default function OrderDetails({ orderId }: { orderId?: string }) {
+  const params = useParams<{ id: string }>();
+  const id = orderId ?? params.id;
   const { ready, orders, reorder, products } = useContext(Context);
   const router = useRouter();
   const order = orders.find((o) => o.id === id);

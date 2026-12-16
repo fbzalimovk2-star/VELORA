@@ -1,7 +1,8 @@
 "use client";
 import { useContext } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { orderLink } from "../products";
+import Image from "../image";
 import { ArrowRight } from "lucide-react";
 import { Context } from "../customer-store";
 import { orderTotal, stages, stageIndex } from "../customer-data";
@@ -51,7 +52,7 @@ export default function Account() {
             orders.map((order) => (
               <Link
                 key={order.id}
-                href={"/account/orders/" + order.id}
+                href={orderLink(order.id)}
                 className="history-row"
               >
                 <div className="order-images">

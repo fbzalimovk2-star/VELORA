@@ -13,3 +13,4 @@ next-env.d.ts
 *.backup
 supabase/.temp/
 supabase/.branches/
+.pages-build/

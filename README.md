@@ -63,6 +63,14 @@ npm start -- -H 127.0.0.1 -p 3228
 
 Open [the production preview](http://127.0.0.1:3228) and follow the demo steps above. Reload after checkout and after editing a listing. Check a separate browser profile for isolation. Test Tab, Escape and search arrow keys, then verify the mobile layout and reset.
 
+## GitHub Pages
+
+Run `npm ci` and `npm run build:pages`. The isolated build in `.pages-build/` excludes the proxy, authentication endpoints, environment files and live server actions. Serve only `.pages-build/out/` mounted at `/VELORA/`. The normal `npm run dev` and `npm run build` commands keep the server-capable app.
+
+In repository Settings → Pages, choose **GitHub Actions**. The [Pages workflow](.github/workflows/pages.yml) builds on pushes to main and manual runs. It uploads only the static export to [the project URL](https://fbzalimovk2-star.github.io/VELORA/). No repository secrets are required.
+
+Seeded product and brand pages have static URLs. Browser-created listings, brand edits, order details and inventory editors use prebuilt pages with query parameters. Refreshing works in the same browser profile. Other visitors cannot retrieve those edits. If the repository moves, update the origin and project path in `scripts/build-pages.mjs`.
+
 ## Vercel release checklist
 
 1. Review the Git staging list and diff. Keep local environment files, credentials, database dumps, generated output and Vercel metadata out of the repository.

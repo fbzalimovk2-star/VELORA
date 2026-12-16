@@ -3,7 +3,7 @@ import { useContext } from "react";
 import { Context } from "../../customer-store";
 
 import type { Shipment } from "../model";
-import Image from "next/image";
+import Image from "../../image";
 import { statuses, labels, subtotal, money, date } from "../model";
 import { SellerForm } from "../controls";
 export default function Orders({ server }: { server?: Shipment[] }) {

@@ -4,7 +4,8 @@ import { Context } from "../customer-store";
 import type { Listing } from "./model";
 import type { Shipment } from "./model";
 import Link from "next/link";
-import Image from "next/image";
+import { editorLink } from "../products";
+import Image from "../image";
 import { ArrowRight, Plus } from "lucide-react";
 import { subtotal, money, date, stock, statuses, labels } from "./model";
 export default function Dashboard({
@@ -111,7 +112,7 @@ export default function Dashboard({
         {low.map(({ p, v }) => (
           <Link
             className="seller-row"
-            href={"/seller/products/" + p.id}
+            href={editorLink(p.id)}
             key={p.id + "-" + v.position}
           >
             <Image src={p.image} width={62} height={62} alt="" />

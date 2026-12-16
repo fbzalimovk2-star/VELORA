@@ -1,7 +1,15 @@
 "use client";
-import { useState, useTransition, useEffect, useRef, useContext } from "react";
+import {
+  Suspense,
+  useState,
+  useTransition,
+  useEffect,
+  useRef,
+  useContext,
+} from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { orderLink, basePath } from "./products";
+import Image from "./image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   UserRound,
@@ -520,7 +528,7 @@ export function Catalog() {
     const next = new URLSearchParams(location.search);
     if (value) next.set(key, value);
     else next.delete(key);
-    const path = catalog + (next.size ? "?" + next : "");
+    const path = location.pathname + (next.size ? "?" + next : "");
     if (key === "q") history.replaceState(null, "", path);
     else history.pushState(null, "", path);
   }
@@ -614,7 +622,8 @@ export function Catalog() {
               history.pushState(
                 null,
                 "",
-                catalog + (sort ? "?sort=" + encodeURIComponent(sort) : ""),
+                location.pathname +
+                  (sort ? "?sort=" + encodeURIComponent(sort) : ""),
               )
             }
           >
@@ -1090,7 +1099,7 @@ export function Confirmation() {
           {state.connected && !state.signedIn ? (
             <p>Guest receipt · {order.id}</p>
           ) : (
-            <Link className="text-link" href={"/account/orders/" + order.id}>
+            <Link className="text-link" href={orderLink(order.id)}>
               View order {order.id} <ArrowRight />
             </Link>
           )}
@@ -1127,7 +1136,7 @@ function DemoBar() {
           ) {
             try {
               localStorage.removeItem(demoKey);
-              location.replace("/");
+              location.replace(basePath + "/");
             } catch {
               alert("Browser storage is unavailable.");
             }
@@ -1139,14 +1148,26 @@ function DemoBar() {
     </nav>
   );
 }
+function LocalRecord({ brand }: { brand: boolean }) {
+  const route = useSearchParams().get("slug") || "";
+  return <DemoDetail route={route} brand={brand} local />;
+}
 export function DemoDetail({
   route,
   brand = false,
+  local = false,
 }: {
+  local?: boolean;
   route: string;
   brand?: boolean;
 }) {
   const { products, brands, ready } = useContext(Context);
+  if (basePath && !local && route === "local")
+    return (
+      <Suspense fallback={<Loading />}>
+        <LocalRecord brand={brand} />
+      </Suspense>
+    );
   const p = products.find((p) => slug(p.name) === route);
   if (!ready && !p && !brand) return <Loading />;
   if (brand)

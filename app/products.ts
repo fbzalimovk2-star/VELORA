@@ -148,8 +148,19 @@ export const slug = (s: string) =>
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-");
-export const detail = (p: Product) => "/products/" + slug(p.name);
-export const brandLink = (name: string) => "/brands/" + slug(name);
+export const basePath = process.env.NEXT_PUBLIC_PAGES_PATH || "";
+export const detail = (p: Product) =>
+  basePath && !products.some((item) => slug(item.name) === slug(p.name))
+    ? "/products/local/?slug=" + slug(p.name)
+    : "/products/" + slug(p.name);
+export const brandLink = (name: string) =>
+  basePath && !brands.some((b) => slug(b) === slug(name))
+    ? "/brands/local/?slug=" + slug(name)
+    : "/brands/" + slug(name);
+export const orderLink = (id: string) =>
+  "/account/orders/" + (basePath ? "view/?id=" : "") + encodeURIComponent(id);
+export const editorLink = (id: number) =>
+  "/seller/products/" + (basePath ? "edit/?id=" : "") + id;
 
 export const brandNotes: Record<string, string> = {
   Aveline:

@@ -4,7 +4,8 @@ import { Context } from "../../customer-store";
 import type { Listing } from "../model";
 
 import Link from "next/link";
-import Image from "next/image";
+import { editorLink } from "../../products";
+import Image from "../../image";
 import { Plus } from "lucide-react";
 import { stock, money } from "../model";
 import { SellerForm } from "../controls";
@@ -24,14 +25,14 @@ export default function Products({ server }: { server?: Listing[] }) {
         <div key={p.id} className="seller-row listing">
           <Image src={p.image} alt="" width={86} height={86} loading="eager" />
           <div className="expand">
-            <Link href={"/seller/products/" + p.id}>{p.name}</Link>
+            <Link href={editorLink(p.id)}>{p.name}</Link>
             <p>
               {money(p.price)} · {stock(p)} in stock
             </p>
             <p>{p.published ? "Published" : "Draft"}</p>
           </div>
           <div className="operations">
-            <Link href={"/seller/products/" + p.id}>Edit</Link>
+            <Link href={editorLink(p.id)}>Edit</Link>
             <SellerForm
               id={p.id}
               version={p.revision}

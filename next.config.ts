@@ -22,4 +22,12 @@ const config: NextConfig = {
     ];
   },
 };
-export default config;
+const basePath = process.env.NEXT_PUBLIC_PAGES_PATH;
+const pages: NextConfig = {
+  output: "export",
+  basePath,
+  trailingSlash: true,
+  images: { unoptimized: true },
+  poweredByHeader: false,
+};
+export default basePath ? pages : config;
