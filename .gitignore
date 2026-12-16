@@ -1,0 +1,15 @@
+node_modules/
+.next/
+*.tsbuildinfo
+.env*
+next-env.d.ts
+.vercel/
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+*.dump
+*.backup
+supabase/.temp/
+supabase/.branches/

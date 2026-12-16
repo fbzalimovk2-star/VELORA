@@ -1,0 +1,424 @@
+.seller {
+  display: grid;
+  grid-template-columns: clamp(220px, 21vw, 330px) minmax(0, 1fr);
+  min-height: 100dvh;
+  font-variant-numeric: tabular-nums;
+}
+.seller-side {
+  background: #f2ede6;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 42px 2.5vw;
+  overflow: auto;
+}
+.seller-logo {
+  font: 30px var(--serif);
+  letter-spacing: 0.16em;
+}
+.seller-side small {
+  margin: 48px 0 8px;
+  color: var(--muted);
+}
+.seller-side h2 {
+  font-size: 30px;
+  overflow-wrap: anywhere;
+}
+.seller-side nav {
+  display: grid;
+  margin: 34px -14px;
+  gap: 5px;
+}
+.seller-side nav a,
+.seller-links a,
+.section-title a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.seller-side nav a {
+  padding: 14px;
+}
+.seller-side nav a:hover,
+.seller-row a:hover,
+a.seller-row:hover,
+.plain-action:hover {
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.seller-side nav [aria-current="page"],
+.seller-side nav [aria-current="page"]:hover {
+  background: var(--wine);
+  color: white;
+}
+.seller-links {
+  margin-top: auto;
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+  display: grid;
+  gap: 20px;
+  font-size: 14px;
+}
+.seller-body {
+  width: 100%;
+  max-width: 1400px;
+  padding: clamp(32px, 5vw, 84px);
+  margin-inline: auto;
+  min-width: 0;
+}
+.seller h1 {
+  font: clamp(40px, 4.6vw, 78px)/1.05 var(--serif);
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+.seller h2 {
+  font-size: clamp(26px, 2.35vw, 42px);
+}
+.seller .seller-body small {
+  color: var(--wine);
+  margin-top: 0;
+}
+.seller-title,
+.section-title,
+.fulfill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.seller-title {
+  margin-bottom: 38px;
+}
+.section-title {
+  margin-bottom: 20px;
+}
+.section-title a {
+  gap: 8px;
+  color: var(--wine);
+  font-size: 14px;
+}
+.seller-body p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.seller .btn {
+  padding: 14px 20px;
+  gap: 14px;
+}
+.metrics {
+  border-block: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 32px 0;
+  gap: 16px;
+  margin-bottom: 52px;
+}
+.metrics dt {
+  color: var(--muted);
+  font-size: 14px;
+}
+.metrics dd {
+  font: clamp(32px, 3vw, 52px) var(--serif);
+  margin-top: 8px;
+}
+.overview-grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 4vw;
+  margin-bottom: 54px;
+  align-items: start;
+}
+.breakdown {
+  background: #f2ede6;
+  padding: 26px;
+}
+.breakdown > div {
+  margin-top: 18px;
+  font-size: 14px;
+}
+.breakdown > div > div {
+  display: flex;
+  justify-content: space-between;
+}
+.breakdown meter {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-top: 5px;
+}
+.breakdown meter::-webkit-meter-bar {
+  background: #ded5ca;
+  border: 0;
+  border-radius: 0;
+}
+.breakdown meter::-webkit-meter-optimum-value {
+  background: var(--wine);
+}
+.seller-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-top: 1px solid var(--rule);
+  padding: 18px 0;
+}
+.seller-row img {
+  object-fit: cover;
+  aspect-ratio: 1;
+}
+.seller-row .expand {
+  flex: 1;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.seller-row .expand a {
+  font: 24px var(--serif);
+}
+.seller-row p {
+  margin-top: 3px;
+  font-size: 13px;
+}
+.operations {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 14px;
+}
+.operations button {
+  font-size: inherit;
+}
+.operations form:last-child {
+  color: var(--wine);
+}
+.seller .shipment {
+  padding: 30px;
+  border: 1px solid var(--rule);
+  margin-bottom: 28px;
+}
+.shipment .section-title {
+  margin-bottom: 6px;
+  color: var(--wine);
+}
+.shipment > p {
+  margin-bottom: 24px;
+}
+.fulfill {
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+}
+.seller-edit {
+  max-width: 840px;
+  margin-top: 34px;
+}
+.seller-edit form {
+  display: grid;
+  gap: 24px;
+}
+.seller-edit label {
+  display: block;
+  font-size: 14px;
+  min-width: 0;
+}
+.seller-edit :is(input, select, textarea) {
+  display: block;
+  background: #fffdf9;
+  border: 1px solid var(--rule);
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  font-size: 16px;
+  min-height: 48px;
+}
+.seller-edit legend {
+  font: 26px var(--serif);
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  width: 100%;
+  margin-bottom: 14px;
+}
+.seller-edit .field-pair,
+.variant {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.seller-photos {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 10px;
+}
+.seller-photos label {
+  position: relative;
+  cursor: pointer;
+}
+.seller-photos input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.seller-photos input:checked + img {
+  outline: 2px solid var(--wine);
+  outline-offset: 2px;
+}
+.seller-photos input:focus-visible + img {
+  outline: 3px double var(--wine);
+  outline-offset: 3px;
+}
+.seller-edit label.publish-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.publish-check input {
+  width: 19px;
+  min-height: 19px;
+  accent-color: var(--wine);
+  margin: 0;
+}
+.variant {
+  grid-template-columns: 1fr 25% 44px;
+  align-items: end;
+  margin-bottom: 14px;
+}
+.variant button {
+  height: 48px;
+}
+.seller-edit .btn {
+  justify-self: start;
+}
+.seller [role="alert"] {
+  color: var(--wine);
+  max-width: 320px;
+  font-size: 14px;
+}
+.seller-edit form > p {
+  margin-top: -14px;
+}
+@media (max-width: 1050px) {
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+  .listing {
+    flex-wrap: wrap;
+  }
+  .operations {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .seller-photos {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+@media (max-width: 800px) {
+  .seller {
+    display: block;
+  }
+  .seller-side {
+    height: auto;
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+    padding: 22px 5vw 0;
+  }
+  .seller-logo {
+    font-size: 24px;
+  }
+  .seller-side h2 {
+    font-size: 21px;
+    grid-row: 2;
+  }
+  .seller-side small {
+    display: none;
+  }
+  .seller-side nav {
+    display: flex;
+    grid-column: 1/-1;
+    justify-content: space-between;
+    margin: 0;
+    gap: 0;
+  }
+  .seller-side nav a {
+    font-size: 13px;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px 4px;
+    flex: 1;
+  }
+  .seller-links {
+    grid-column: 2;
+    grid-row: 1/3;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    align-content: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .seller-links a {
+    justify-content: flex-end;
+    gap: 4px;
+  }
+  .seller-body {
+    padding: 30px 5vw 54px;
+  }
+  .seller-title {
+    margin-bottom: 24px;
+  }
+  .seller h1 {
+    font-size: 36px;
+  }
+  .seller .btn {
+    font-size: 13px;
+    gap: 6px;
+    padding: 12px;
+  }
+  .seller-row {
+    gap: 12px;
+  }
+  .seller-row img {
+    width: 58px;
+  }
+  .metrics {
+    padding: 22px 0;
+    margin-bottom: 32px;
+  }
+  .seller .shipment {
+    padding: 18px;
+  }
+  .seller .shipment h2 {
+    font-size: 22px;
+  }
+  .seller-edit .field-pair {
+    grid-template-columns: 1fr;
+  }
+  .variant {
+    gap: 8px;
+    grid-template-columns: minmax(0, 1fr) 80px 40px;
+  }
+}
+@media (max-width: 540px) {
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .seller-photos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .seller-title {
+    gap: 10px;
+  }
+  .seller .shipment .seller-row img {
+    width: 46px;
+  }
+  .seller .shipment .seller-row {
+    font-size: 14px;
+  }
+}
